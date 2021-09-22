@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">Collatz Conjecture</string>
+
+    <string name="highestNumberChecked"> highest numberss</string>
+    <string name="inputMessage"> Input a number higher than 0</string>
+    <string name="buttonText">Enter</string>
+    <string name="errorMessage"> Error message</string>
+    <string name="displayNumbers"> numbersss </string>
 </resources>
+
