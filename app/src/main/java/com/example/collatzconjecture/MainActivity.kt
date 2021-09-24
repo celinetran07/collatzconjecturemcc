@@ -8,7 +8,7 @@ import android.widget.Toast
 import android.widget.TextView
 
 class MainActivity : AppCompatActivity() {
-    var allNumbers : MutableList<Int> = mutableListOf<Int>()
+    var allNumbers : MutableList<Int> = mutableListOf<Int>(0)
     var highestValue=0
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,15 +32,20 @@ class MainActivity : AppCompatActivity() {
 
     private fun findHighestNumber(userInputNum : Int)  {
 
-        allNumbers.add(userInputNum)
+
+        //highestValue=allNumbers.max()
         for (i in allNumbers) {
             println("i is : $i")
-            if(i>userInputNum){
+            if(i<userInputNum){
+                println("i is : $i and userInput is : $userInputNum")
                 highestValue=userInputNum
 
+            }else{
+                highestValue=i
             }
         }
-        println("Highest value is : $userInputNum")
+        allNumbers.add(userInputNum)
+        println("Highest value is : $highestValue")
 
     }
 
