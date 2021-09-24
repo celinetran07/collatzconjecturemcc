@@ -4,42 +4,67 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
+import android.widget.Toast
+import android.widget.TextView
 
 class MainActivity : AppCompatActivity() {
+    var allNumbers : MutableList<Int> = mutableListOf<Int>()
+    var highestValue=0
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+
         val calculateConjectureButton = findViewById<Button>(R.id.button)
         val userInput = findViewById<EditText>(R.id.userInputNumberEdit)
+        val displayNumbers = findViewById<TextView>(R.id.displayNumbersView)
 
         calculateConjectureButton.setOnClickListener {
             if (userInput.text.toString().isNotEmpty()) {
                 val userInputInt=userInput.text.toString().toInt()
                 calculateConjecture(userInputInt)
+                displayNumbers.text = calculateConjecture(userInputInt)
+                findHighestNumber(userInputInt)
             }
         }
     }
 
 
+    private fun findHighestNumber(userInputNum : Int)  {
+
+        allNumbers.add(userInputNum)
+        for (i in allNumbers) {
+            println("i is : $i")
+            if(i>userInputNum){
+                highestValue=userInputNum
+
+            }
+        }
+        println("Highest value is : $userInputNum")
+
+    }
+
     private fun calculateConjecture(userInput: Int): String {
+
         var stringUserInput = ""
         var userInputNumber = userInput
+
         if (userInputNumber > 0) {
             while (userInputNumber != 1) {
                 println(userInputNumber)
                 if (userInputNumber % 2 == 0) {
                     userInputNumber /= 2
-                    stringUserInput+= ", $userInputNumber"
+                    stringUserInput+=  "$userInputNumber "
                 } else {
                     userInputNumber = 3 * userInputNumber + 1
-                    stringUserInput+= ", $userInputNumber"
+                    stringUserInput+=  "$userInputNumber "
                 }
+                stringUserInput+=" "
             }
-            println(1)
+
         } else {
             //print error using toast
-            println("Please use a positive integer bigger than 0!")
+            Toast.makeText(applicationContext, "Please use a positive integer bigger than 0!", Toast.LENGTH_LONG).show()
         }
         println(stringUserInput)
         return stringUserInput
