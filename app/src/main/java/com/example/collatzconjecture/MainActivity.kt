@@ -21,6 +21,14 @@ class MainActivity : AppCompatActivity() {
         val userInput = findViewById<EditText>(R.id.userInputNumberEdit)
         val displayNumbers = findViewById<TextView>(R.id.displayNumbersView)
         val highestNumDisplay = findViewById<TextView>(R.id.highestNumberCheckedView)
+        val defaultValueText = resources.getString(R.string.highestNumberCheckedText)
+
+        val pref = getPreferences(Context.MODE_PRIVATE) ?: return
+        val defaultValue = resources.getString(R.string.highestNumberChecked)
+        System.out.println("Default value is " + defaultValue)
+        val highScore = pref.getString(getString(R.string.highestNumberChecked), defaultValue)
+        System.out.println("Highscore value is " + highScore)
+        highestNumDisplay.setText(defaultValueText+ " "+ highScore)
 
         calculateConjectureButton.setOnClickListener {
             if (userInput.text.toString().isNotEmpty()) {
@@ -28,14 +36,11 @@ class MainActivity : AppCompatActivity() {
                 calculateConjecture(userInputInt)
                 displayNumbers.text = calculateConjecture(userInputInt)
                 foundHighestNum=findHighestNumber(userInputInt).toString()
-                highestNumDisplay.text = "The highest number verified is : $foundHighestNum"
+                highestNumDisplay.text = defaultValueText + "$highScore"
             }
 
         }
-        val pref = getPreferences(Context.MODE_PRIVATE) ?: return
-        val defaultValue = resources.getString(R.string.highestNumberChecked)
-        val highScore = pref.getString(getString(R.string.highestNumberChecked), defaultValue)
-        highestNumDisplay.setText("Highest value is "+highScore)
+
     }
 
     override fun onStop() {
@@ -80,6 +85,12 @@ class MainActivity : AppCompatActivity() {
                     stringUserInput+=  "$userInputNumber "
                 }
                 stringUserInput+=" "
+            }
+            //Check if the input number breaks the collatz conjecture, the list of numbers does not contain 1
+            if(!stringUserInput.contains("1")){
+                val violateConjectureMessageOne = resources.getString(R.string.violateConjecture1)
+                val violateConjectureMessageTwo = resources.getString(R.string.violateConjecture2)
+                Toast.makeText(applicationContext, violateConjectureMessageOne + "$userInputNumber"+ violateConjectureMessageTwo, Toast.LENGTH_LONG).show()
             }
 
         } else {
