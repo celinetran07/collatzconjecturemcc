@@ -35,7 +35,7 @@ class MainActivity : AppCompatActivity() {
         val pref = getPreferences(Context.MODE_PRIVATE) ?: return
         val defaultValue = resources.getString(R.string.highestNumberChecked)
         val highScore = pref.getString(getString(R.string.highestNumberChecked), defaultValue)
-        highestNumDisplay.setText(""+highScore)
+        highestNumDisplay.setText("Highest value is "+highScore)
     }
 
     override fun onStop() {
