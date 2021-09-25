@@ -1,5 +1,6 @@
 package com.example.collatzconjecture
 
+import android.content.Context
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.Button
@@ -7,9 +8,12 @@ import android.widget.EditText
 import android.widget.Toast
 import android.widget.TextView
 
+
 class MainActivity : AppCompatActivity() {
-    var allNumbers : MutableList<Int> = mutableListOf<Int>(0)
-    var highestValue=0
+
+    private var allNumbers : MutableList<Int> = mutableListOf<Int>(0)
+    private var highestValue=0
+    private var foundHighestNum="None"
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -18,35 +22,45 @@ class MainActivity : AppCompatActivity() {
         val calculateConjectureButton = findViewById<Button>(R.id.button)
         val userInput = findViewById<EditText>(R.id.userInputNumberEdit)
         val displayNumbers = findViewById<TextView>(R.id.displayNumbersView)
+        val highestNumDisplay = findViewById<TextView>(R.id.highestNumberCheckedView)
 
         calculateConjectureButton.setOnClickListener {
             if (userInput.text.toString().isNotEmpty()) {
                 val userInputInt=userInput.text.toString().toInt()
                 calculateConjecture(userInputInt)
                 displayNumbers.text = calculateConjecture(userInputInt)
-                findHighestNumber(userInputInt)
+                foundHighestNum=findHighestNumber(userInputInt).toString()
+                highestNumDisplay.text = "The highest number verified is : $foundHighestNum"
             }
+
         }
+        val pref = getPreferences(Context.MODE_PRIVATE) ?: return
+        val defaultValue = resources.getString(R.string.highestNumberChecked)
+        val highScore = pref.getString(getString(R.string.highestNumberChecked), defaultValue)
     }
 
+    override fun onStop() {
+        super.onStop()
+        val sharedPref = getPreferences(Context.MODE_PRIVATE) ?: return
+        with (sharedPref.edit()) {
+            putString(getString(R.string.highestNumberChecked), foundHighestNum)
+            commit()
+        }
 
-    private fun findHighestNumber(userInputNum : Int)  {
 
-
-        //highestValue=allNumbers.max()
+    }
+    private fun findHighestNumber(userInputNum : Int) : Int {
         for (i in allNumbers) {
-            println("i is : $i")
-            if(i<userInputNum){
-                println("i is : $i and userInput is : $userInputNum")
-                highestValue=userInputNum
 
+            if(i<userInputNum){
+                highestValue=userInputNum
             }else{
                 highestValue=i
             }
         }
         allNumbers.add(userInputNum)
         println("Highest value is : $highestValue")
-
+        return highestValue
     }
 
     private fun calculateConjecture(userInput: Int): String {
@@ -74,4 +88,6 @@ class MainActivity : AppCompatActivity() {
         println(stringUserInput)
         return stringUserInput
     }
+
+
 }
