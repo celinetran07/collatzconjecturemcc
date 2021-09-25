@@ -17,8 +17,6 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-
-
         val calculateConjectureButton = findViewById<Button>(R.id.button)
         val userInput = findViewById<EditText>(R.id.userInputNumberEdit)
         val displayNumbers = findViewById<TextView>(R.id.displayNumbersView)
@@ -46,16 +44,18 @@ class MainActivity : AppCompatActivity() {
             putString(getString(R.string.highestNumberChecked), foundHighestNum)
             commit()
         }
-
-
     }
     private fun findHighestNumber(userInputNum : Int) : Int {
         for (i in allNumbers) {
 
             if(i<userInputNum){
                 highestValue=userInputNum
-            }else{
+                //println("i is smaller than user input : $i userInputNum is : $userInputNum")
+            }
+            else if(i>userInputNum){
                 highestValue=i
+                //println("i is bigger than user input : $i userInputNum is : $userInputNum")
+                break
             }
         }
         allNumbers.add(userInputNum)
