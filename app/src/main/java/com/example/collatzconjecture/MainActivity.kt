@@ -21,6 +21,7 @@ class MainActivity : AppCompatActivity() {
         val userInput = findViewById<EditText>(R.id.userInputNumberEdit)
         val displayNumbers = findViewById<TextView>(R.id.displayNumbersView)
         val highestNumDisplay = findViewById<TextView>(R.id.highestNumberCheckedView)
+        //search for the string in the string.xml file.
         val defaultValueText = resources.getString(R.string.highestNumberCheckedText)
 
         val pref = getPreferences(Context.MODE_PRIVATE) ?: return
@@ -35,38 +36,30 @@ class MainActivity : AppCompatActivity() {
                 val userInputInt=userInput.text.toString().toInt()
                 calculateConjecture(userInputInt)
                 displayNumbers.text = calculateConjecture(userInputInt)
-                foundHighestNum=findHighestNumber(userInputInt).toString()
-                highestNumDisplay.text = defaultValueText + "$highScore"
+                findHighestNumber(userInputInt)
+
+                highestNumDisplay.text=defaultValueText +"$highestValue"
             }
 
         }
 
     }
 
+    private fun findHighestNumber(userInput: Int){
+        if(highestValue<userInput){
+            highestValue=userInput;
+        }
+        else{
+            highestValue=highestValue;
+        }
+    }
     override fun onStop() {
         super.onStop()
         val sharedPref = getPreferences(Context.MODE_PRIVATE) ?: return
         with (sharedPref.edit()) {
-            putString(getString(R.string.highestNumberChecked), foundHighestNum)
+            putString(getString(R.string.highestNumberChecked), "$highestValue")
             commit()
         }
-    }
-    private fun findHighestNumber(userInputNum : Int) : Int {
-        for (i in allNumbers) {
-
-            if(i<userInputNum){
-                highestValue=userInputNum
-                //println("i is smaller than user input : $i userInputNum is : $userInputNum")
-            }
-            else if(i>userInputNum){
-                highestValue=i
-                //println("i is bigger than user input : $i userInputNum is : $userInputNum")
-                break
-            }
-        }
-        allNumbers.add(userInputNum)
-        println("Highest value is : $highestValue")
-        return highestValue
     }
 
     private fun calculateConjecture(userInput: Int): String {
