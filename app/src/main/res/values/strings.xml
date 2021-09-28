@@ -5,7 +5,7 @@
     <string name="highestNumberCheckedText"> The highest number verified is :  </string>
     <string name="inputMessage"> Input a number higher than 0</string>
     <string name="buttonText">Enter</string>
-    <string name="errorMessage"> </string>
+    <string name="errorMessage"> "Please use a positive integer bigger than 0!" </string>
     <string name="displayNumbers"> </string>
     <string name="violateConjecture1">You will be famous: the number </string>
     <string name="violateConjecture2">violates the 3n+1 conjecture </string>
